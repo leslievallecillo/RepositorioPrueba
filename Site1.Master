@@ -1,0 +1,243 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site1.master.cs" Inherits="Optica.Site1" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Óptica 20/20 - Sistema de Gestión</title>
+    
+    <link rel="stylesheet" href="~/Style/StyleSheet2.css" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <asp:PlaceHolder ID="phCustomCss" runat="server">
+        <% if (Request.Url.AbsoluteUri.ToLower().Contains("/formularios/login.aspx") || 
+               Request.Url.AbsoluteUri.ToLower().Contains("login.aspx")) { %>
+            <style>
+                header, nav, .navbar, .sidebar, footer, .header, .menu-container {
+                    display: none !important;
+                }
+                body {
+                    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+                    min-height: 100vh;
+                    margin: 0;
+                    padding: 0;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-family: 'Segoe UI', Arial, sans-serif;
+                }
+                #form1 {
+                    width: 100%;
+                    height: 100vh;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
+            </style>
+        <% } %>
+    </asp:PlaceHolder>
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="main-container">
+            <div class="sidebar" id="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo-container">
+                        <i class="fas fa-glasses logo-icon"></i>
+                        <h1 class="company-name">Óptica 20/20</h1>
+                    </div>
+                </div>
+
+                <nav class="sidebar-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="~/Inicio.aspx" class="nav-link active">
+                                <i class="fas fa-home nav-icon"></i>
+                                <span class="nav-text">Inicio</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-shopping-cart nav-icon"></i>
+                                <span class="nav-text">Compras</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="~/Compras/NuevaCompra.aspx"><i class="fas fa-plus-circle"></i> Nueva compra</a></li>
+                                <li><a href="~/Compras/HistorialCompras.aspx"><i class="fas fa-history"></i> Historial de compras</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item">
+                            <a href="~/Productos.aspx" class="nav-link">
+                                <i class="fas fa-box nav-icon"></i>
+                                <span class="nav-text">Productos</span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-address-book nav-icon"></i>
+                                <span class="nav-text">Contactos</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="/Formularios/Clientes.aspx"><i class="fas fa-users"></i> Clientes</a></li>
+                                <li><a href="~/Contactos/Proveedores.aspx"><i class="fas fa-truck"></i> Proveedores</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-file-invoice-dollar nav-icon"></i>
+                                <span class="nav-text">Facturación</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="~/Facturacion/NuevaVenta.aspx"><i class="fas fa-plus-circle"></i> Nueva venta</a></li>
+                                <li><a href="~/Facturacion/AdministrarFactura.aspx"><i class="fas fa-tasks"></i> Administrar factura</a></li>
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-chart-bar nav-icon"></i>
+                                <span class="nav-text">Reportes</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="~/Reportes/ReporteVenta.aspx"><i class="fas fa-chart-line"></i> Reporte de venta</a></li>
+                                <li><a href="~/Reportes/ReporteCompra.aspx"><i class="fas fa-shopping-cart"></i> Reporte de compra</a></li>
+                                <li><a href="~/Reportes/ReporteInventario.aspx"><i class="fas fa-boxes"></i> Reporte inventario</a></li>
+                                <li><a href="~/Reportes/ReporteUtilidades.aspx"><i class="fas fa-money-bill-wave"></i> Reporte utilidades</a></li>
+                                <li><a href="~/Reportes/Kardex.aspx"><i class="fas fa-exchange-alt"></i> Kardex</a></li>
+                            </ul>
+                        </li>
+
+                        <!-- CONFIGURACIÓN CON SUBMENÚ COMPLETO -->
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-cogs nav-icon"></i>
+                                <span class="nav-text">Configuración</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="/Formularios/Empresa.aspx"><i class="fas fa-building"></i> Perfil de Empresa</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li class="nav-item has-submenu">
+                            <a href="#" class="nav-link">
+                                <i class="fas fa-user-shield nav-icon"></i>
+                                <span class="nav-text">Administrar accesos</span>
+                                <i class="fas fa-chevron-down dropdown-icon"></i>
+                            </a>
+                            <ul class="submenu">
+                                <li><a href="~/AdministrarAccesos/GruposUsuarios.aspx"><i class="fas fa-user-friends"></i> Grupos de usuarios</a></li>
+                                <li><a href="~/AdministrarAccesos/Usuarios.aspx"><i class="fas fa-users"></i> Usuarios</a></li>
+                               <li><a href="/Formularios/AccesoUsuarios.aspx"><i class="fas fa-user-check"></i> Usuarios Activos</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <p class="user-name">Usuario Actual</p>
+                        <p class="user-role">Administrador</p>
+                    </div>
+                    <asp:Button ID="btnCerrarSesion" runat="server" 
+                        CssClass="logout-btn" 
+                        Text="Cerrar Sesión"
+                        OnClick="btnCerrarSesion_Click" />
+                </div>
+            </div>
+
+            <!-- Contenido principal -->
+            <div class="main-content" id="mainContent">
+                <!-- Header -->
+                <header class="content-header">
+                    <div class="header-left">
+                        <button type="button" class="toggle-btn" id="toggleBtn">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h2 id="pageTitle">Panel de Control</h2>
+                    </div>
+                    <div class="header-right">
+                        <!-- Espacio para elementos futuros -->
+                    </div>
+                </header>
+
+                <!-- Área de contenido dinámico -->
+                <main class="content-area">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </main>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+            document.addEventListener('DOMContentLoaded', function () {
+                const toggleBtn = document.getElementById('toggleBtn');
+                const sidebar = document.getElementById('sidebar');
+                const mainContent = document.getElementById('mainContent');
+
+                if (toggleBtn && sidebar && mainContent) {
+                    toggleBtn.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        sidebar.classList.toggle('collapsed');
+                        mainContent.classList.toggle('expanded');
+
+                        const icon = this.querySelector('i');
+                        icon.className = sidebar.classList.contains('collapsed') ? 'fas fa-bars' : 'fas fa-times';
+                    });
+                }
+
+                const submenuParents = document.querySelectorAll('.has-submenu');
+
+                submenuParents.forEach(parent => {
+                    const link = parent.querySelector('.nav-link');
+
+                    link.addEventListener('click', function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+
+                        submenuParents.forEach(otherParent => {
+                            if (otherParent !== parent) {
+                                otherParent.classList.remove('active');
+                                const otherSubmenu = otherParent.querySelector('.submenu');
+                                if (otherSubmenu) otherSubmenu.classList.remove('active');
+                            }
+                        });
+
+                        parent.classList.toggle('active');
+                        const submenu = parent.querySelector('.submenu');
+                        if (submenu) submenu.classList.toggle('active');
+                    });
+                });
+
+                document.addEventListener('click', function (e) {
+                    if (!e.target.closest('.has-submenu')) {
+                        submenuParents.forEach(parent => {
+                            parent.classList.remove('active');
+                            const submenu = parent.querySelector('.submenu');
+                            if (submenu) submenu.classList.remove('active');
+                        });
+                    }
+                });
+            });
+        </script>
+    </form>
+</body>
+</html>
